@@ -2,8 +2,8 @@ const tablero = document.querySelector("#tablero")
 const jugadorDisplay = document.querySelector("#jugador")
 const infoDisplay = document.querySelector("#info-display")
 const width = 8
-let turnoJugador = 'negro'
-jugadorDisplay.textContent = 'negro'
+let turnoJugador = 'Negro'
+jugadorDisplay.textContent = 'Negro'
 
 const piezasIniciales = [
     torre, caballo, alfil, reina, rey, alfil, caballo, torre,
@@ -31,10 +31,10 @@ function crearTablero() {
             cuadrado.classList.add(i % 2 === 0 ? "color2" : "color1")
         }
         if (i <= 15) {
-            cuadrado.firstChild.firstChild.classList.add('negro')
+            cuadrado.firstChild.firstChild.classList.add('Negro')
         }
         if (i >= 48) {
-            cuadrado.firstChild.firstChild.classList.add('blanco')
+            cuadrado.firstChild.firstChild.classList.add('Blanco')
         }
         tablero.append(cuadrado)
     }) 
@@ -66,7 +66,7 @@ function dragDrop(e) {
     const turnoCorrecto = draggedElement.firstChild.classList.contains(turnoJugador)
     const tomada = e.target.classList.contains('pieza')
     const valido = revisarValidez(e.target)
-    const turnoOponente = turnoJugador === 'blanco' ? 'negro' : 'blanco'
+    const turnoOponente = turnoJugador === 'Blanco' ? 'Negro' : 'Blanco'
     const tomadaXoponente = e.target.firstChild?.classList.contains(turnoOponente)
     
     if (turnoCorrecto) {
@@ -288,14 +288,14 @@ function revisarValidez(target) {
 }
 
 function cambiarJugador() {
-    if (turnoJugador === "negro"){
+    if (turnoJugador === "Negro"){
         invertirIds()
-        turnoJugador = "blanco"
-        jugadorDisplay.textContent = "blanco"
+        turnoJugador = "Blanco"
+        jugadorDisplay.textContent = "Blanco"
     } else {
         revertirIds()
-        turnoJugador = "negro"
-        jugadorDisplay.textContent = "negro"
+        turnoJugador = "Negro"
+        jugadorDisplay.textContent = "Negro"
     }
 }
 
@@ -313,12 +313,12 @@ function revertirIds() {
 function checkGanador() {
     const reyes = Array.from(document.querySelectorAll('#rey'))
     console.log(reyes)
-    if (!reyes.some(rey => rey.firstChild.classList.contains('blanco'))) {
+    if (!reyes.some(rey => rey.firstChild.classList.contains('Blanco'))) {
         infoDisplay.innerHTML = "Victoria piezas Negras!"
         const allCuadrados = document.querySelectoAll('.cuadrado')
         allCuadrados.forEach(cuadrado => cuadrado.firstChild.setAttribute('draggable', false))
     }
-    if (!reyes.some(rey => rey.firstChild.classList.contains('negro'))) {
+    if (!reyes.some(rey => rey.firstChild.classList.contains('Negro'))) {
         infoDisplay.innerHTML = "Victoria piezas Blancas!"
         const allCuadrados = document.querySelectoAll('.cuadrado')
         allCuadrados.forEach(cuadrado => cuadrado.firstChild.setAttribute('draggable', false))
